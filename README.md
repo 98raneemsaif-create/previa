@@ -6,6 +6,8 @@
 
 ![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Streamlit · Gemini (optional) · 🧪 **All data is synthetic**
 
+### 🔗 [**Live demo: open the interactive prototype**](https://98raneemsaif-create.github.io/previa/prototype/)
+
 TELETHON 2026 · Track 03: Strengthening Customer Loyalty · Team **Tetra** 🇸🇦
 
 ---
@@ -20,7 +22,7 @@ Nobody measures the gap between *how consistent a customer is* and *how much val
 
 **Prepaid risk is volume. Postpaid risk is value:** fewer postpaid customers leave, but each is worth far more, and the contract only delays the exit.
 
-📊 Every market figure and its source: [`docs/MARKET_AND_SOURCES.md`](docs/MARKET_AND_SOURCES.md)
+📊 Every market figure and its source: [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.md)
 
 ---
 
@@ -48,6 +50,26 @@ Directional evidence, not proof. The pilot (below) is designed to produce the pr
 * **Operator ROI calculator:** break-even, net value, ROI and payback for prepaid and postpaid, including the losing scenario.
 
 > **AI writes and understands. Rules decide money and consent.**
+
+---
+
+## 📦 What is in this repository
+
+| Part | Where | What it is |
+|---|---|---|
+| **Interactive prototype (the demo)** | [Live demo](https://98raneemsaif-create.github.io/previa/prototype/) · [`prototype/index.html`](prototype/index.html) | Single-page UI that runs in any browser with no server. It embeds the engine's output |
+| **Backend engine** | [`previa-backend/`](previa-backend/) | Deterministic Python engine: synthetic data → scoring → decision rules → budget → JSON. Optional Gemini layer. 41 tests. Documentation (Arabic): [`previa-backend/README.md`](previa-backend/README.md) |
+| **Market and sources** | [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.md) | Every market figure, tagged source / assumption / decision |
+
+```bash
+cd previa-backend
+pip install -r requirements.txt
+python -m previa run                              # writes output/ and data/
+python -m previa personas                         # the 9 demo personas
+python -m previa inject ../prototype/index.html   # refresh the prototype's embedded data
+```
+
+Offline by default: without `GEMINI_API_KEY`, or with `PREVIA_LLM=off`, every message comes from templates.
 
 ---
 
@@ -100,7 +122,7 @@ customers.csv → scoring.py → decision.py → agent.py → service.py → Str
 **Pricing:** paid pilot SAR 350K (6 months) · platform SAR 600K / year · SAR 1.50 per actioned customer.
 **Pilot ask:** 3 arms × 25,000 prepaid customers, 180 days, measured against a holdout (13,495 per arm needed).
 
-Assumptions, not results. Details: [`docs/MARKET_AND_SOURCES.md`](docs/MARKET_AND_SOURCES.md)
+Assumptions, not results. Details: [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.md)
 
 ---
 
