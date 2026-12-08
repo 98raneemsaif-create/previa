@@ -1,105 +1,159 @@
-# PREVIA — From Habit to Value · من العادة إلى القيمة
+ <p align="left">
+  <a href="https://tuwaiq.edu.sa/">
+    <img src="https://img.shields.io/badge/Tuwaiq_Academy-7B2CBF?style=for-the-badge&logo=platformdotsh&logoColor=white" />
+  </a>
+  &nbsp;
 
-**PREVIA finds the telecom revenue that sits on habit instead of value, and protects it before a competitor's offer does.**
+# 📶 PREVIA: From Habit to Value · من العادة إلى القيمة
 
-TELETHON 2026 · Track 03 — Strengthening Customer Loyalty · Team **Tetra**
+> "Habit is not loyalty. It's revenue waiting for a better offer."
 
-![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Gemini (optional) · 🧪 **All data is synthetic**
+![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Streamlit · Gemini (optional) · 🧪 **All data is synthetic**
+
+TELETHON 2026 · Track 03: Strengthening Customer Loyalty · Team **Tetra** 🇸🇦
 
 ---
 
-## The problem in one minute
+## 📖 Project Vision
 
-- Most Saudi mobile subscribers are **prepaid**: 22.2M of stc's 28.7M human subscribers, 12.3M of Mobily's 14.4M. No contract, and often a **second SIM in the same phone** (≈17% of tracked devices on stc, 27% on Mobily, 37% on Zain).
-- Loyalty programs reward **spend**, not **consistency**. Tamayouz does not count prepaid payments at all.
-- Churn models act **after** usage drops.
-- Nobody measures the gap between *how consistent a customer is* and *how much value the operator has given back*.
+PREVIA is an **AI decision layer for telecom operators**. It finds the revenue that stays out of habit instead of value, and protects it before a competitor's offer does.
 
-**Habit is not loyalty. It's revenue waiting for a better offer.**
-Prepaid risk is **volume**. Postpaid risk is **value**: fewer leave, each is worth far more, and the contract only delays the exit.
+Most Saudi mobile subscribers are prepaid: **22.2M of stc's 28.7M** human subscribers and **12.3M of Mobily's 14.4M**. They have no contract, and many already carry a second SIM: **≈17% of tracked devices on stc, 27% on Mobily and 37% on Zain**. Loyalty programs reward **spend**, not **consistency** (Tamayouz does not count prepaid payments at all), and churn models act only **after** usage drops.
 
-## What PREVIA does
+Nobody measures the gap between *how consistent a customer is* and *how much value the operator has given back*. PREVIA does.
 
-| Step | What | How |
-|---|---|---|
-| **Measure** | *Loyalty Strength* (consistency) and *Value Delivered* (benefits used, plan fit, recognition) for every prepaid and postpaid line | Percentile scores, each segment ranked only against itself |
-| **Flag** | **Habit-Exposed**: LSS ≥ 70 and VDS ≤ 40 → revenue held by habit | `value_gap = LSS − VDS` |
-| **Act** | Up to 3 usage-matched, cost-capped, **non-discount** options; the customer picks one | Deterministic rules + budget; open complaints go to the **quality team first** |
-| **Prove** | Randomized holdout (3 arms × 25,000, 180 days) | ROI is measured, not claimed |
+**Prepaid risk is volume. Postpaid risk is value:** fewer postpaid customers leave, but each is worth far more, and the contract only delays the exit.
+
+📊 Every market figure and its source: [`docs/MARKET_AND_SOURCES.md`](docs/MARKET_AND_SOURCES.md)
+
+---
+
+## 🔎 Evidence
+
+| Evidence | What it shows |
+|---|---|
+| Interview with an stc employee | Retention effort goes to customers already leaving; consistent long-tenure customers get little proactive investment |
+| Customer pulse survey (n = 93, convenience sample) | Of **31** prepaid customers with 3+ years' tenure: **25** don't feel valued, **22** would or might switch for SAR 10 less a month |
+| Published operator data | Loyalty programs (Qitaf, Tamayouz, Neqaty) earn on spend; 17–37% of devices are multi-SIM |
+
+Directional evidence, not proof. The pilot (below) is designed to produce the proof.
+
+---
+
+## 🌟 Key Functionalities
+
+* **Loyalty Strength vs Value Delivered:** two 0–100 scores per customer. Consistency (tenure, recharge or bill regularity, activity) against value received (benefits used, plan fit, recognition). Each segment is ranked only against itself.
+* **Habit-Exposed detection:** consistency ≥ 70 and value ≤ 40 means revenue held by habit. The **Value Gap** (LSS − VDS) ranks them.
+* **Early, transparent urgency rules:** prepaid customers whose recharge rhythm slows against their own baseline, and postpaid customers in the last 3 months of their contract, move to the top. Rules, not a churn model.
+* **Seven-rule decision engine:** service complaints go to the **quality team first, with no gift**; no marketing consent means no contact (PDPL); max 2 contacts per 30 days; then up to **3 usage-matched benefits, never a price cut**.
+* **Hard budget guardrails:** SAR 2.00 average per actioned customer, SAR 10 per customer per 12 months, at most one paid item.
+* **AI that writes, never decides:** Gemini writes the Arabic/English message and understands free-text feedback. It cannot choose or change a benefit, sees no personal data, is schema-checked, retried once, then replaced by a ready template.
+* **Customer journey:** choose one of 3 options → rate 0–10 → invite only through a gate (score ≥ 9, opted in, no invite in 90 days) → "Stop these messages" on every screen. Every step is logged.
+* **Operator ROI calculator:** break-even, net value, ROI and payback for prepaid and postpaid, including the losing scenario.
 
 > **AI writes and understands. Rules decide money and consent.**
-> Gemini writes the Arabic/English message and parses free-text feedback. It cannot choose, add or change a benefit. Every LLM output is schema-checked, retried once, then replaced by a template. The whole demo runs offline with `PREVIA_LLM=off`.
-
-## What is in this repository
-
-| Part | Where | What it is |
-|---|---|---|
-| **Interactive prototype (the demo)** | [`prototype/index.html`](prototype/index.html) | Single-page UI. Open it in a browser. It embeds the engine's output (`DATA`, `SNAP`), so it needs no server |
-| **Backend engine** | [`previa-backend/`](previa-backend/) | Deterministic Python engine: synthetic data → scoring → decision rules → budget → JSON. Optional Gemini layer. Full documentation (Arabic): [`previa-backend/README.md`](previa-backend/README.md) |
-| **Market and sources** | [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.md) | Every market figure, tagged source / assumption / decision |
-
-```
-previa/
-├── prototype/index.html          # the demo UI (embeds the engine output)
-├── previa-backend/
-│   ├── previa/                   # engine: config, datagen, scoring, tags, decision, reasons,
-│   │                             #         roi, advocacy, agent (Gemini), templates, events, export, cli
-│   ├── tests/                    # 41 tests: personas, invariants, ROI, LLM guardrails, contracts, parity
-│   ├── reference/                # executable reference spec the engine is tested against
-│   ├── data/  output/            # generated: customers.csv, benefit_catalog.csv, decisions.json ...
-│   └── README.md                 # backend documentation
-└── .github/workflows/ci.yml      # runs the tests on every push
-```
-
-## Run the backend
-
-```bash
-cd previa-backend
-pip install -r requirements.txt
-python -m previa run                              # writes output/ and data/
-python -m previa personas                         # the 9 demo personas
-python -m previa inject ../prototype/index.html   # refresh the UI's embedded data
-```
-
-Optional AI: `export GEMINI_API_KEY=...` in your shell only, never in a file. Without a key, or with `PREVIA_LLM=off`, PREVIA uses templates automatically. Tests: `pip install -r requirements-dev.txt && python -m pytest -q`.
-
-## The nine demo personas
-
-| Persona | What it shows |
-|---|---|
-| **C0001** | 4 years, recharges monthly, uses 30% more data than his bundle, never redeemed anything. Gap **76** → plan-fit advice + anniversary thank-you + 2 GB boost. **SAR 0.55, no discount** |
-| **C0002** | Loyal and already receiving value → no action |
-| **C0003** | Same scores as C0001 but no consent → **no contact** |
-| **C0004** | Prepaid with recharge drift → **URGENT** |
-| **C0005** | Already contacted twice in 30 days → **defer** |
-| **C0006** | Below the loyalty threshold → out of scope, routed to CRM |
-| **C0007** | Open complaint → **quality team first, no gift** |
-| **P0001** | Postpaid, always pays on time, contract ends in 2 months → **URGENT**, plan review before renewal + streaming trial. No renewal discount |
-| **P0002** | Postpaid, contract not ending soon → **HIGH** |
-
-Headline run (synthetic): 6,500 customers, 751 Habit-Exposed (11.6%), 392 recognition actions (38 urgent), 414 service-recovery cases, 301 blocked by missing consent, budget SAR 784, spent SAR 274.06.
-
-## What the tests guarantee
-
-- The 9 demo personas always get exactly the segment, priority, action, benefits and cost above.
-- The engine reproduces the reference spec for **all 6,500 customers**, and matches the data embedded in `prototype/index.html`, so the demo and the backend cannot drift apart silently.
-- Prepaid scores do not change when postpaid rows are added; contract, installments and auto-renew never enter the loyalty score.
-- Budget: campaign spend ≤ SAR 2.00 × RECOGNIZE customers; no customer above SAR 10 in 12 months; at most one paid item each; MAINTAIN items are free only.
-- Every decision record matches the output contract; messages fit their length limits.
-- The ROI module reproduces the business-case numbers (break-even 1.56 / 0.37 per 100, ROI +29% / +172%, payback ≈15 / ≈8 months), and the losing scenario is shown honestly.
-- An invalid LLM reply is retried once, then replaced by a template; the LLM can never choose or change a benefit; customers who must not be contacted are never sent to the LLM.
-
-## Honest limits
-
-- **Synthetic data only.** Every screen says so. No number here is a result.
-- Weights and thresholds are explicit MVP defaults in `previa/config.py`, recalibrated on operator data in a pilot.
-- The ROI page is illustrative: assumptions, not results. The pilot is designed to produce the proof.
-- PREVIA does not predict churn, is not a points program and does not cut prices. It sits on top of the operator's CRM and loyalty program (Qitaf, Neqaty, Tamayouz-type programs).
-
-## Privacy (PDPL)
-
-Pseudonymous IDs only; no names, MSISDNs, national IDs or locations. Marketing needs prior opt-in consent (rule #3); "Stop these messages" on every screen; max 2 contacts per 30 days. Service recovery is a service contact with no promotion. The operator's channels send all messages; PREVIA never contacts anyone or reads contacts.
 
 ---
 
-Team Tetra — Wed (interface), Raneem (technical), Lama and Wateen (business). MIT licence.
+## 🛠️ Technical Stack
+
+* **Language:** Python 3.11
+* **Data processing:** pandas, NumPy
+* **Interface:** Streamlit + Plotly (Operator view and Arabic-first Customer view)
+* **AI:** Google Gemini through `google-genai`, with an offline template fallback
+* **Testing:** pytest (54 acceptance, contract, ROI and guardrail tests)
+* **CI:** GitHub Actions (tests + app boot check on every push)
+* **Deployment:** Docker
+
+---
+
+## 🏗️ Architecture
+
+```
+customers.csv → scoring.py → decision.py → agent.py → service.py → Streamlit app
+ (6,500 synthetic)  LSS · VDS    7 rules +      Gemini       the one UI       5 pages
+                    Value Gap    budget         or template  contract
+                                                               ↓
+                                                     journey.py → events.csv
+```
+
+| Module | Role |
+|---|---|
+| `data/generate_data.py` | Synthetic data: 5,000 prepaid (seed 42) + 1,500 postpaid (seed 43), plus 9 fixed demo personas |
+| `previa/config.py` | Every weight, threshold, cost and cap, keyed by line type |
+| `previa/scoring.py` | Loyalty Strength, Value Delivered, Value Gap, segment, priority |
+| `previa/decision.py` | Seven ordered rules, campaign budget, benefit ranking |
+| `previa/agent.py` | Gemini messages and feedback tags, with validation and fallback |
+| `previa/journey.py` · `events.py` | Customer journey and append-only event log |
+| `previa/roi.py` | Operator ROI, break-even, payback, pilot sample size |
+| `previa/service.py` | The single API the interface uses ([`docs/API.md`](docs/API.md)) |
+
+**In production (not built):** operator data warehouse → daily scoring → decision service → the operator's own campaign tool and channels. PREVIA never sends a message itself. Full diagrams: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+
+---
+
+## 📈 Business Case
+
+| | Prepaid | Postpaid |
+|---|---|---|
+| Habit-exposed customers (synthetic run) | **590** holding ≈ **SAR 323K** / year | **161** holding ≈ **SAR 291K** / year |
+| Break-even (35% margin, assumption) | **1.6** extra customers kept per 100 | **0.4** per 100 |
+| ROI at base case (assumption) | +29% | +172% |
+| Payback (assumption) | ≈ 15 months | ≈ 8 months |
+
+**Pricing:** paid pilot SAR 350K (6 months) · platform SAR 600K / year · SAR 1.50 per actioned customer.
+**Pilot ask:** 3 arms × 25,000 prepaid customers, 180 days, measured against a holdout (13,495 per arm needed).
+
+Assumptions, not results. Details: [`docs/MARKET_AND_SOURCES.md`](docs/MARKET_AND_SOURCES.md)
+
+---
+
+## 🧠 Challenges Overcome
+
+* **Matching the reference exactly:** the first build differed from the team's verified reference run (603 vs 590 habit-exposed). Comparing every field against the reference data showed three different random-draw orders (the habit-weakening rows, international minutes and roaming). Fixed field by field until all 6,500 rows matched, and locked with a test.
+* **Segment isolation:** postpaid was added without changing a single prepaid score, by ranking every customer only within their own line type. Tested.
+* **An LLM that cannot touch money:** the model receives benefits already chosen, its reply has no field the engine reads back, customer messages that mention a discount are rejected, and customers PREVIA must not contact are never sent to it.
+* **Budget that can never overshoot:** every item that costs money is checked against the remaining campaign budget, the customer's 12-month cap and the one-paid-item rule, in queue order (URGENT first).
+* **Demo-day safety:** `PREVIA_LLM=off`, or no API key, runs the whole demo on templates with no internet.
+* **Pitch numbers that can't drift:** `python -m previa demo-numbers` generates [`docs/DEMO_NUMBERS.md`](docs/DEMO_NUMBERS.md) from the same engine the app uses.
+
+---
+
+## 🎬 Demo Personas
+
+| ID | Story | PREVIA decides |
+|---|---|---|
+| **C0001** | 4 years today, recharges monthly, uses 30% more data than his bundle, never redeemed anything | Value Gap **76** → plan-fit advice + anniversary thank-you + 2 GB boost. **SAR 0.55, no discount** |
+| **P0001** | Postpaid, always pays on time, contract ends in 2 months | **URGENT** → plan review before renewal + streaming trial. No renewal discount |
+| **C0003** | Same as C0001, no marketing consent | No contact |
+| **C0007** | Same as C0001, open complaint | Quality team first, **no gift** |
+
+Interface guide (Arabic): [`docs/UI_REFERENCE_AR.md`](docs/UI_REFERENCE_AR.md)
+
+---
+
+## ⚖️ Honest Limits & Privacy
+
+* **Synthetic data only.** Every screen says so; no number here is a measured result.
+* Weights are explicit MVP defaults in one config file, recalibrated on operator data in a pilot.
+* PREVIA does not predict churn, is not a points program and does not cut prices. It works on top of Qitaf, Neqaty or Tamayouz-type programs.
+* Pseudonymous IDs only: no names, phone numbers, national IDs or locations. Marketing needs prior opt-in consent (PDPL).
+
+---
+
+## 🎓 Team Tetra 🇸🇦
+
+| Member | Role |
+|---|---|
+| **Lama Aldraim** | Business strategy and market research |
+| **Wateen Alanazi** | Business model and problem validation |
+| **Wed Madkhali** | Interfaces, user experience and system |
+| **Raneem Aldawsari** | System development and AI |
+
+---
+
+## 🏛️ Acknowledgments
+
+Built in 1.5 days at **TELETHON 2026**, Riyadh, for Track 03: Strengthening Customer Loyalty. Thanks to the stc employee who shared how retention works from the inside, and to the 93 people who answered our survey.
+
+Developed with 💚 so that the customers who stay are the ones who feel valued. MIT licence.
