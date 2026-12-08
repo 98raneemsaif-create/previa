@@ -13,7 +13,7 @@
 pip install -r requirements.txt
 python -m previa run            # يولّد البيانات ويحسب ويصدّر JSON/CSV
 python -m previa personas       # يطبع الشخصيات التسع المرجعية
-python -m previa inject index.html   # يضمّن النتائج الجديدة داخل الواجهة
+python -m previa inject ../prototype/index.html   # يضمّن النتائج الجديدة داخل الواجهة
 pip install -r requirements-dev.txt && python -m pytest -q   # الاختبارات
 ```
 
@@ -125,7 +125,7 @@ python -m previa run --llm-limit 20   # صياغة 20 حالة فقط
 
 ## 8. التكامل مع الواجهة
 
-الواجهة تحتوي `const DATA=[…]` و`const SNAP={…}`. الأمر `python -m previa inject index.html` يستبدلهما بمخرجات المحرك دون المساس ببقية الملف. أي تعديل في القواعد: شغّل `inject` ثم ارفع الملف.
+الواجهة تحتوي `const DATA=[…]` و`const SNAP={…}`. الأمر `python -m previa inject ../prototype/index.html` يستبدلهما بمخرجات المحرك دون المساس ببقية الملف. أي تعديل في القواعد: شغّل `inject` ثم ارفع الملف.
 
 ## 9. الإنتاج مستقبلًا (غير مبني)
 

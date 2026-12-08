@@ -7,7 +7,8 @@ from previa.export import prototype_records
 from tests._helpers import result
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = [os.environ.get("PREVIA_HTML", ""), ROOT / "index.html", ROOT / "docs" / "index.html"]
+CANDIDATES = [os.environ.get("PREVIA_HTML", ""), ROOT / "index.html", ROOT / "docs" / "index.html",
+              ROOT.parent / "prototype" / "index.html", ROOT.parent / "index.html"]
 
 
 def _find():

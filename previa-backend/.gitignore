@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+output/decisions.json
+output/prototype_data.json
+data/customers.csv
+data/events.csv
