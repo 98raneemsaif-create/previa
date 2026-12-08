@@ -102,4 +102,4 @@ Pseudonymous IDs only; no names, MSISDNs, national IDs or locations. Marketing n
 
 ---
 
-Team Tetra — Wed (technical), Raneem (interface), Lama and Wateen (business). MIT licence.
+Team Tetra — Wed (interface), Raneem (technical), Lama and Wateen (business). MIT licence.
