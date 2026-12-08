@@ -4,7 +4,7 @@
 
 TELETHON 2026 · Track 03 — Strengthening Customer Loyalty · Team **Tetra**
 
-![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Streamlit · Gemini (optional) · 🧪 **All data is synthetic**
+![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Gemini (optional) · 🧪 **All data is synthetic**
 
 ---
 
@@ -30,72 +30,64 @@ Prepaid risk is **volume**. Postpaid risk is **value**: fewer leave, each is wor
 > **AI writes and understands. Rules decide money and consent.**
 > Gemini writes the Arabic/English message and parses free-text feedback. It cannot choose, add or change a benefit. Every LLM output is schema-checked, retried once, then replaced by a template. The whole demo runs offline with `PREVIA_LLM=off`.
 
-## Run it (3 commands)
+## What is in this repository
 
-```bash
-pip install -r requirements.txt
-python data/generate_data.py
-streamlit run app/streamlit_app.py          # PREVIA_LLM=off for offline mode
-```
-
-Optional AI: `export GEMINI_API_KEY=...` (see `.env.example`). Without a key PREVIA uses templates automatically.
-
-```bash
-make test                     # 53 acceptance + contract tests
-python -m previa              # text summary
-python -m previa customer C0001
-python -m previa demo-numbers # regenerates docs/DEMO_NUMBERS.md (source for the pitch)
-```
-
-## Demo path (90 seconds)
-
-| Screen | Persona | What it shows |
+| Part | Where | What it is |
 |---|---|---|
-| Overview | — | Revenue on habit, prepaid vs postpaid; the 2×2 with the Habit-Exposed quadrant |
-| Customer Detail | **C0001** | 4 years today, recharges monthly, uses 30% more data than his bundle, never redeemed anything. Gap **76** → plan-fit advice + anniversary thank-you + 2 GB boost. **SAR 0.55, no discount** |
-| Customer View | C0001 | Arabic message → choose 1 → feedback 10 → invite appears only through the gate. Recognition never depends on the invite |
-| Customer Detail | **P0001** | Postpaid, always pays on time, contract ends in 2 months → **URGENT**, plan review before renewal + streaming trial. No renewal discount |
-| Customer Detail | **C0003 / C0007** | Same scores, no consent → no contact. Open complaint → quality team, **no gift** |
-| Pilot & ROI | — | Break-even 1.6 per 100 prepaid at 35% margin; the losing scenario is shown on purpose |
-
-Live numbers for the pitch: [`docs/DEMO_NUMBERS.md`](docs/DEMO_NUMBERS.md) (generated, never typed by hand).
-
-## Repository
+| **Interactive prototype (the demo)** | [`prototype/index.html`](prototype/index.html) | Single-page UI. Open it in a browser. It embeds the engine's output (`DATA`, `SNAP`), so it needs no server |
+| **Backend engine** | [`previa-backend/`](previa-backend/) | Deterministic Python engine: synthetic data → scoring → decision rules → budget → JSON. Optional Gemini layer. Full documentation (Arabic): [`previa-backend/README.md`](previa-backend/README.md) |
+| **Market and sources** | [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.md) | Every market figure, tagged source / assumption / decision |
 
 ```
 previa/
-├── data/
-│   ├── generate_data.py      # synthetic data, seeds 42 (prepaid) · 43 (postpaid) · 44 (complaints)
-│   ├── customers.csv         # 6,500 rows, data_status = SYNTHETIC
-│   └── benefit_catalog.csv   # 11 items, no price cuts
-├── previa/
-│   ├── config.py             # EVERY weight, threshold, cost and cap, keyed by line_type
-│   ├── scoring.py            # LSS, VDS, value gap, segment, drift, priority
-│   ├── tags.py               # usage-derived need tags
-│   ├── decision.py           # 7 ordered rules, budget, ranking → Decision records
-│   ├── agent.py              # Gemini: messages + feedback tags; validation + fallback
-│   ├── templates.py          # Arabic/English fallback texts
-│   ├── journey.py            # choose → feedback → gated invite → opt-out
-│   ├── events.py             # append-only events.csv
-│   ├── roi.py                # operator ROI, break-even, payback, sample size
-│   ├── service.py            # the one API the UI uses (docs/API.md)
-│   └── __main__.py           # CLI
-├── app/streamlit_app.py      # Operator view (4 pages) + Customer view
-├── tests/                    # personas, budget, contracts, ROI, LLM guardrails, journey
-└── docs/                     # ARCHITECTURE · API · DEMO_NUMBERS
+├── prototype/index.html          # the demo UI (embeds the engine output)
+├── previa-backend/
+│   ├── previa/                   # engine: config, datagen, scoring, tags, decision, reasons,
+│   │                             #         roi, advocacy, agent (Gemini), templates, events, export, cli
+│   ├── tests/                    # 41 tests: personas, invariants, ROI, LLM guardrails, contracts, parity
+│   ├── reference/                # executable reference spec the engine is tested against
+│   ├── data/  output/            # generated: customers.csv, benefit_catalog.csv, decisions.json ...
+│   └── README.md                 # backend documentation
+└── .github/workflows/ci.yml      # runs the tests on every push
 ```
 
-Architecture and the production picture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). UI guide (Arabic): [`docs/UI_REFERENCE_AR.md`](docs/UI_REFERENCE_AR.md).
+## Run the backend
+
+```bash
+cd previa-backend
+pip install -r requirements.txt
+python -m previa run                              # writes output/ and data/
+python -m previa personas                         # the 9 demo personas
+python -m previa inject ../prototype/index.html   # refresh the UI's embedded data
+```
+
+Optional AI: `export GEMINI_API_KEY=...` in your shell only, never in a file. Without a key, or with `PREVIA_LLM=off`, PREVIA uses templates automatically. Tests: `pip install -r requirements-dev.txt && python -m pytest -q`.
+
+## The nine demo personas
+
+| Persona | What it shows |
+|---|---|
+| **C0001** | 4 years, recharges monthly, uses 30% more data than his bundle, never redeemed anything. Gap **76** → plan-fit advice + anniversary thank-you + 2 GB boost. **SAR 0.55, no discount** |
+| **C0002** | Loyal and already receiving value → no action |
+| **C0003** | Same scores as C0001 but no consent → **no contact** |
+| **C0004** | Prepaid with recharge drift → **URGENT** |
+| **C0005** | Already contacted twice in 30 days → **defer** |
+| **C0006** | Below the loyalty threshold → out of scope, routed to CRM |
+| **C0007** | Open complaint → **quality team first, no gift** |
+| **P0001** | Postpaid, always pays on time, contract ends in 2 months → **URGENT**, plan review before renewal + streaming trial. No renewal discount |
+| **P0002** | Postpaid, contract not ending soon → **HIGH** |
+
+Headline run (synthetic): 6,500 customers, 751 Habit-Exposed (11.6%), 392 recognition actions (38 urgent), 414 service-recovery cases, 301 blocked by missing consent, budget SAR 784, spent SAR 274.06.
 
 ## What the tests guarantee
 
-- The 9 demo personas (C0001–C0007, P0001–P0002) always get exactly the segment, priority, action, benefits and cost the pitch says.
-- Prepaid scores do not change when postpaid rows are added.
-- Budget: campaign spend ≤ SAR 2.00 × RECOGNIZE customers; no customer above SAR 10 in 12 months; at most one paid item each; MAINTAIN items ≤ SAR 0.10.
-- Every decision record matches the published contract; messages fit their length limits.
-- The ROI module reproduces every number in the business case (break-even 1.56 / 0.37 pp, ROI +29% / +172%, payback ≈15 / ≈8 months, 13,495 per arm).
-- An invalid LLM reply is retried once, then replaced by a template; the LLM can never change a benefit; customers who must not be contacted are never sent to the LLM.
-- The full journey writes the right events; an opt-out turns the customer into `NO_CONTACT`.
+- The 9 demo personas always get exactly the segment, priority, action, benefits and cost above.
+- The engine reproduces the reference spec for **all 6,500 customers**, and matches the data embedded in `prototype/index.html`, so the demo and the backend cannot drift apart silently.
+- Prepaid scores do not change when postpaid rows are added; contract, installments and auto-renew never enter the loyalty score.
+- Budget: campaign spend ≤ SAR 2.00 × RECOGNIZE customers; no customer above SAR 10 in 12 months; at most one paid item each; MAINTAIN items are free only.
+- Every decision record matches the output contract; messages fit their length limits.
+- The ROI module reproduces the business-case numbers (break-even 1.56 / 0.37 per 100, ROI +29% / +172%, payback ≈15 / ≈8 months), and the losing scenario is shown honestly.
+- An invalid LLM reply is retried once, then replaced by a template; the LLM can never choose or change a benefit; customers who must not be contacted are never sent to the LLM.
 
 ## Honest limits
 
