@@ -1,8 +1,4 @@
- <p align="left">
-  <a href="https://tuwaiq.edu.sa/">
-    <img src="https://img.shields.io/badge/Tuwaiq_Academy-7B2CBF?style=for-the-badge&logo=platformdotsh&logoColor=white" />
-  </a>
-  &nbsp;
+
 
 # 📶 PREVIA: From Habit to Value · من العادة إلى القيمة
 
@@ -145,10 +141,10 @@ Interface guide (Arabic): [`docs/UI_REFERENCE_AR.md`](docs/UI_REFERENCE_AR.md)
 
 | Member | Role |
 |---|---|
+| **Raneem Aldawsari** | System development and AI |
 | **Lama Aldraim** | Business strategy and market research |
 | **Wateen Alanazi** | Business model and problem validation |
 | **Wed Madkhali** | Interfaces, user experience and system |
-| **Raneem Aldawsari** | System development and AI |
 
 ---
 
