@@ -4,7 +4,7 @@
 
 > "Habit is not loyalty. It's revenue waiting for a better offer."
 
-![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Streamlit · Gemini (optional) · 🧪 **All data is synthetic**
+![CI](../../actions/workflows/ci.yml/badge.svg) · Python 3.11 · Gemini (optional) · 🧪 **All data is synthetic**
 
 ### 🔗 [**Live demo: open the interactive prototype**](https://98raneemsaif-create.github.io/previa/prototype/)
 
@@ -46,7 +46,7 @@ Directional evidence, not proof. The pilot (below) is designed to produce the pr
 * **Seven-rule decision engine:** service complaints go to the **quality team first, with no gift**; no marketing consent means no contact (PDPL); max 2 contacts per 30 days; then up to **3 usage-matched benefits, never a price cut**.
 * **Hard budget guardrails:** SAR 2.00 average per actioned customer, SAR 10 per customer per 12 months, at most one paid item.
 * **AI that writes, never decides:** Gemini writes the Arabic/English message and understands free-text feedback. It cannot choose or change a benefit, sees no personal data, is schema-checked, retried once, then replaced by a ready template.
-* **Customer journey:** choose one of 3 options → rate 0–10 → invite only through a gate (score ≥ 9, opted in, no invite in 90 days) → "Stop these messages" on every screen. Every step is logged.
+* **Customer journey:** choose one of 3 options → rate 0–10 → invite only through a gate (score ≥ 9, opted in, no invite in 90 days) → "Stop these messages" on every screen. The backend provides an append-only event log (`events.py`) for these steps.
 * **Operator ROI calculator:** break-even, net value, ROI and payback for prepaid and postpaid, including the losing scenario.
 
 > **AI writes and understands. Rules decide money and consent.**
@@ -77,36 +77,40 @@ Offline by default: without `GEMINI_API_KEY`, or with `PREVIA_LLM=off`, every me
 
 * **Language:** Python 3.11
 * **Data processing:** pandas, NumPy
-* **Interface:** Streamlit + Plotly (Operator view and Arabic-first Customer view)
-* **AI:** Google Gemini through `google-genai`, with an offline template fallback
-* **Testing:** pytest (54 acceptance, contract, ROI and guardrail tests)
-* **CI:** GitHub Actions (tests + app boot check on every push)
-* **Deployment:** Docker
+* **Interface:** single-page HTML/JS prototype (`prototype/index.html`) with the engine's output embedded, so it runs in any browser without a server
+* **AI:** Google Gemini through `google-genai` (optional), with an offline template fallback
+* **Testing:** pytest, 41 acceptance, invariant, contract, ROI and guardrail tests
+* **CI:** GitHub Actions runs the tests and the engine on every push
+* **Hosting:** the prototype is published with GitHub Pages
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-customers.csv → scoring.py → decision.py → agent.py → service.py → Streamlit app
- (6,500 synthetic)  LSS · VDS    7 rules +      Gemini       the one UI       5 pages
-                    Value Gap    budget         or template  contract
-                                                               ↓
-                                                     journey.py → events.csv
+synthetic data → scoring → need tags → decision rules + budget → reasons → export (JSON) → prototype
+ (6,500 rows)    LSS·VDS    from usage   7 ordered rules          codes &     decisions.json   index.html
+                 Value Gap                                         guardrails  prototype_data   (DATA, SNAP)
+                                                                               summary.json
+                         Gemini (optional) only writes the message text, with template fallback
 ```
+
+All code is in [`previa-backend/previa/`](previa-backend/previa/):
 
 | Module | Role |
 |---|---|
-| `data/generate_data.py` | Synthetic data: 5,000 prepaid (seed 42) + 1,500 postpaid (seed 43), plus 9 fixed demo personas |
-| `previa/config.py` | Every weight, threshold, cost and cap, keyed by line type |
-| `previa/scoring.py` | Loyalty Strength, Value Delivered, Value Gap, segment, priority |
-| `previa/decision.py` | Seven ordered rules, campaign budget, benefit ranking |
-| `previa/agent.py` | Gemini messages and feedback tags, with validation and fallback |
-| `previa/journey.py` · `events.py` | Customer journey and append-only event log |
-| `previa/roi.py` | Operator ROI, break-even, payback, pilot sample size |
-| `previa/service.py` | The single API the interface uses ([`docs/API.md`](docs/API.md)) |
+| `datagen.py` | Synthetic data: 5,000 prepaid (seed 42) + 1,500 postpaid (seed 43) + complaints (seed 44), plus 9 fixed demo personas |
+| `config.py` | Every weight, threshold, cost, cap and the 11-item benefit catalog |
+| `scoring.py` | Loyalty Strength, Value Delivered, Value Gap, segment, drift flag |
+| `tags.py` | Usage-derived need tags |
+| `decision.py` | Seven ordered rules, campaign budget, benefit ranking |
+| `reasons.py` | Decision reason codes and guardrail labels |
+| `agent.py` · `templates.py` | Optional Gemini messages and feedback tags, with validation and template fallback |
+| `advocacy.py` · `events.py` | Invite gate logic and append-only event log |
+| `roi.py` | Operator ROI, break-even, payback |
+| `export.py` · `pipeline.py` · `cli.py` | Pipeline, JSON export, injection into the prototype, command line |
 
-**In production (not built):** operator data warehouse → daily scoring → decision service → the operator's own campaign tool and channels. PREVIA never sends a message itself. Full diagrams: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+**In production (not built):** operator data warehouse → daily scoring → decision service → the operator's own campaign tool and channels. PREVIA never sends a message itself. Details: [`previa-backend/README.md`](previa-backend/README.md)
 
 ---
 
@@ -133,7 +137,7 @@ Assumptions, not results. Details: [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.
 * **An LLM that cannot touch money:** the model receives benefits already chosen, its reply has no field the engine reads back, customer messages that mention a discount are rejected, and customers PREVIA must not contact are never sent to it.
 * **Budget that can never overshoot:** every item that costs money is checked against the remaining campaign budget, the customer's 12-month cap and the one-paid-item rule, in queue order (URGENT first).
 * **Demo-day safety:** `PREVIA_LLM=off`, or no API key, runs the whole demo on templates with no internet.
-* **Pitch numbers that can't drift:** `python -m previa demo-numbers` generates [`docs/DEMO_NUMBERS.md`](docs/DEMO_NUMBERS.md) from the same engine the app uses.
+* **Demo and backend cannot drift apart:** a test compares the engine's output with the data embedded in `prototype/index.html`, and `python -m previa inject` refreshes it from the engine.
 
 ---
 
@@ -143,10 +147,13 @@ Assumptions, not results. Details: [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.
 |---|---|---|
 | **C0001** | 4 years today, recharges monthly, uses 30% more data than his bundle, never redeemed anything | Value Gap **76** → plan-fit advice + anniversary thank-you + 2 GB boost. **SAR 0.55, no discount** |
 | **P0001** | Postpaid, always pays on time, contract ends in 2 months | **URGENT** → plan review before renewal + streaming trial. No renewal discount |
+| **C0002** | Loyal and already receiving value | No action |
 | **C0003** | Same as C0001, no marketing consent | No contact |
+| **C0004** | Prepaid, recharge rhythm slowing | **URGENT** |
+| **C0005** | Already contacted twice in 30 days | Defer |
+| **C0006** | Below the loyalty threshold | Out of scope, routed to CRM |
 | **C0007** | Same as C0001, open complaint | Quality team first, **no gift** |
-
-Interface guide (Arabic): [`docs/UI_REFERENCE_AR.md`](docs/UI_REFERENCE_AR.md)
+| **P0002** | Postpaid, contract not ending soon | **HIGH** priority |
 
 ---
 
