@@ -1,0 +1,184 @@
+{
+  "version": "1.0.0",
+  "spec": "Team Reference v3.2",
+  "data_status": "SYNTHETIC",
+  "population": {
+    "prepaid": 5000,
+    "postpaid": 1500
+  },
+  "segments": {
+    "OUT_OF_SCOPE": 4548,
+    "VALUE_LOYAL": 1201,
+    "HABIT_EXPOSED": 751
+  },
+  "actions": {
+    "ROUTE_TO_CRM": 4548,
+    "SERVICE_RECOVERY": 414,
+    "RECOGNIZE": 392,
+    "NO_ACTION": 362,
+    "NO_CONTACT": 301,
+    "DEFER": 242,
+    "MAINTAIN": 241
+  },
+  "campaign": {
+    "budget_sar": 784.0,
+    "spent_sar": 274.06
+  },
+  "snapshot": {
+    "kpis": {
+      "all": {
+        "customers_analyzed": 6500,
+        "habit_exposed": 751,
+        "habit_exposed_pct": 11.553846153846154,
+        "revenue_on_habit_sar": 613451.5757247601,
+        "revenue_on_habit_pct": 11.246320570074396,
+        "urgent": 38,
+        "service_recovery": 414,
+        "consent_blocked": 301,
+        "budget": {
+          "spent_sar": 274.06,
+          "budget_sar": 784,
+          "display_pct": 34.95663265306123
+        }
+      },
+      "prepaid": {
+        "customers_analyzed": 5000,
+        "habit_exposed": 590,
+        "habit_exposed_pct": 11.799999999999999,
+        "revenue_on_habit_sar": 322740.80270639993,
+        "revenue_on_habit_pct": 11.6771436354759,
+        "urgent": 26,
+        "service_recovery": 322,
+        "consent_blocked": 241,
+        "budget": {
+          "spent_sar": 211.18,
+          "budget_sar": 612,
+          "display_pct": 34.50653594771242
+        }
+      },
+      "postpaid": {
+        "customers_analyzed": 1500,
+        "habit_exposed": 161,
+        "habit_exposed_pct": 10.733333333333334,
+        "revenue_on_habit_sar": 290710.77301836,
+        "revenue_on_habit_pct": 10.803801814969258,
+        "urgent": 12,
+        "service_recovery": 92,
+        "consent_blocked": 60,
+        "budget": {
+          "spent_sar": 62.88,
+          "budget_sar": 172,
+          "display_pct": 36.55813953488372
+        }
+      }
+    },
+    "roi": {
+      "prepaid": {
+        "defaults": {
+          "N": 1000000,
+          "arpu": 40,
+          "margin": 35,
+          "survival": 98,
+          "baseline": 20,
+          "reduction": 10,
+          "cost": 4.1
+        },
+        "base": {
+          "value_per_saved_sar": 264,
+          "break_even_per_100": 1.56,
+          "net_value_sar": 1170000,
+          "roi_pct": 29,
+          "payback_months": 15
+        },
+        "scenarios": [
+          [
+            5,
+            -1460000,
+            -36,
+            420000,
+            10
+          ],
+          [
+            10,
+            1170000,
+            29,
+            4940000,
+            120
+          ],
+          [
+            15,
+            3810000,
+            93,
+            9460000,
+            231
+          ]
+        ]
+      },
+      "postpaid": {
+        "defaults": {
+          "N": 1000000,
+          "arpu": 150,
+          "margin": 35,
+          "survival": 99,
+          "baseline": 10,
+          "reduction": 10,
+          "cost": 4.1
+        },
+        "base": {
+          "value_per_saved_sar": 1114,
+          "break_even_per_100": 0.37,
+          "net_value_sar": 7040000,
+          "roi_pct": 172,
+          "payback_months": 8
+        },
+        "scenarios": [
+          [
+            5,
+            1470000,
+            36,
+            5450000,
+            133
+          ],
+          [
+            10,
+            7040000,
+            172,
+            15000000,
+            366
+          ],
+          [
+            15,
+            12610000,
+            308,
+            24540000,
+            599
+          ]
+        ]
+      }
+    },
+    "inviteResponses": {
+      "0:false": "NOT_ELIGIBLE_YET",
+      "0:true": "NOT_ELIGIBLE_YET",
+      "1:false": "NOT_ELIGIBLE_YET",
+      "1:true": "NOT_ELIGIBLE_YET",
+      "2:false": "NOT_ELIGIBLE_YET",
+      "2:true": "NOT_ELIGIBLE_YET",
+      "3:false": "NOT_ELIGIBLE_YET",
+      "3:true": "NOT_ELIGIBLE_YET",
+      "4:false": "NOT_ELIGIBLE_YET",
+      "4:true": "NOT_ELIGIBLE_YET",
+      "5:false": "NOT_ELIGIBLE_YET",
+      "5:true": "NOT_ELIGIBLE_YET",
+      "6:false": "NOT_ELIGIBLE_YET",
+      "6:true": "NOT_ELIGIBLE_YET",
+      "7:false": "NOT_ELIGIBLE_YET",
+      "7:true": "NOT_ELIGIBLE_YET",
+      "8:false": "NOT_ELIGIBLE_YET",
+      "8:true": "NOT_ELIGIBLE_YET",
+      "9:false": "NOT_ELIGIBLE_YET",
+      "9:true": "ELIGIBLE",
+      "10:false": "NOT_ELIGIBLE_YET",
+      "10:true": "ELIGIBLE"
+    }
+  }
+}

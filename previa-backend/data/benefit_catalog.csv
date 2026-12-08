@@ -1,0 +1,12 @@
+benefit_id,name_ar,name_en,tags,marginal_cost_sar,eligibility
+VALUE_SUMMARY,ملخص قيمتك الشهري,Your monthly value summary,always,0.02,
+TENURE_MILESTONE,شكر بمناسبة ذكرى اشتراكك وشارة ولاء,Anniversary thank-you + loyalty badge,milestone,0.05,
+PLAN_FIT_ADVICE,باقة تناسب استخدامك الفعلي,A bundle that fits your actual usage,plan_fit,0.0,
+RENEWAL_PLAN_REVIEW,مراجعة شخصية لباقتك قبل انتهاء العقد,Personal plan review before contract end,renewal,0.0,
+PRIORITY_CARE_90D,أولوية خدمة العملاء لمدة 90 يومًا,Priority customer care for 90 days,always,0.8,t24
+DATA_BOOST_2GB_7D,2 جيجابايت عند الشحن القادم (7 أيام),2 GB on next recharge (7 days),data,0.5,
+SOCIAL_OFFPEAK_7D,تطبيقات التواصل بلا حد خارج الذروة (7 أيام),Unlimited social apps off-peak (7 days),social,0.3,
+INTL_MIN_30,30 دقيقة دولية,30 international minutes,intl,1.5,
+ROAMING_DAY_PASS,يوم تجوال في الخليج,One GCC roaming day pass,roaming,3.0,
+FAMILY_SHARE_TRIAL_30D,مشاركة البيانات مع العائلة (30 يومًا),Family data sharing (30 days),family,0.5,
+STREAMING_TRIAL_30D,تجربة خدمة بث شريكة (30 يومًا),30-day partner streaming trial,streaming,4.0,
