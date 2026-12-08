@@ -170,10 +170,10 @@ Assumptions, not results. Details: [`MARKET_AND_SOURCES.md`](MARKET_AND_SOURCES.
 
 | Member | Role |
 |---|---|
-| **Raneem Aldawsari** | System development and AI |
-| **Lama Aldraim** | Business strategy and market research |
-| **Wateen Alanazi** | Business model and problem validation |
-| **Wed Madkhali** | Interfaces, user experience and system |
+| **[Raneem Aldawsari](https://github.com/98raneemsaif-create)** | System development and AI |
+| **[Lama Aldraim](https://github.com/yellowHUBcom)** | Business strategy and market research |
+| **[Wateen Alanazi](https://github.com/wateenradi11-alt)** | Business model and problem validation |
+| **[Wed Madkhali](https://github.com/WedMd)** | Interfaces, user experience and system |
 
 ---
 
